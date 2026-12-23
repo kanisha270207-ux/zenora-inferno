@@ -1,0 +1,339 @@
+@import 'tailwindcss';
+
+/* ZENORA INFERNO design tokens. The five brand colours come first; the rest are steps derived from them. */
+@theme {
+  --color-*: initial;
+  --color-white: #fff;
+  --color-transparent: transparent;
+  --color-sage: #829b83;
+  --color-lavender: #b9a9d2;
+  --color-peach: #f2b6a0;
+  --color-cream: #fff9f0;
+  --color-forest: #29483d;
+
+  --color-pine: #1b332a; /* forest, one step down: sidebar and sign-in ground */
+  --color-ink: #20342c;
+  --color-moss: #56695f; /* secondary text, 5.5:1 on cream */
+  --color-surface: #fffdf9;
+  --color-line: #e8dfd1;
+  --color-line-strong: #cfc4b2;
+  --color-sage-tint: #e7ede5;
+  --color-lavender-tint: #eee9f6;
+  --color-peach-tint: #fce8e0;
+  --color-violet: #6b529d; /* lavender, readable as text */
+  --color-ember: #a8442a; /* peach, readable as text: danger only */
+  --color-flame: #d9764f;
+
+  --font-display: 'Marcellus', Georgia, serif;
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+  --radius-control: 8px;
+  --radius-panel: 14px;
+  --shadow-lift: 0 1px 2px rgb(41 72 61 / 0.06), 0 10px 30px -12px rgb(41 72 61 / 0.22);
+  --animate-sweep: sweep 1.6s ease-in-out infinite;
+  @keyframes sweep {
+    0% {
+      background-position: 120% 0;
+    }
+    100% {
+      background-position: -60% 0;
+    }
+  }
+}
+
+@layer base {
+  html {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+  }
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  h1 {
+    font-size: 2.1rem;
+  }
+  h2 {
+    font-size: 1.35rem;
+  }
+  h3 {
+    font-weight: 650;
+    font-size: 1rem;
+  }
+  button,
+  [role='button'],
+  select,
+  summary,
+  input[type='checkbox'],
+  input[type='range'] {
+    cursor: pointer;
+  }
+  :disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 2.5px solid var(--color-violet);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  a {
+    text-underline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-lavender);
+  }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 40px;
+    padding: 0 1rem;
+    border-radius: var(--radius-control);
+    font-weight: 600;
+    border: 1px solid transparent;
+    transition:
+      background-color 0.15s,
+      border-color 0.15s,
+      transform 0.08s;
+    white-space: nowrap;
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+  .btn:disabled {
+    opacity: 0.5;
+  }
+  .btn-primary {
+    background: var(--color-forest);
+    color: var(--color-cream);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--color-pine);
+  }
+  .btn-secondary {
+    background: var(--color-surface);
+    border-color: var(--color-line-strong);
+    color: var(--color-ink);
+  }
+  .btn-secondary:hover:not(:disabled) {
+    border-color: var(--color-sage);
+    background: var(--color-sage-tint);
+  }
+  .btn-quiet {
+    color: var(--color-forest);
+    padding: 0 0.6rem;
+  }
+  .btn-quiet:hover:not(:disabled) {
+    background: var(--color-sage-tint);
+  }
+  .btn-danger {
+    color: var(--color-ember);
+    border-color: var(--color-peach);
+  }
+  .btn-danger:hover:not(:disabled) {
+    background: var(--color-peach-tint);
+  }
+  .btn-sm {
+    min-height: 34px;
+    padding: 0 0.7rem;
+    font-size: 0.9rem;
+  }
+  .input {
+    width: 100%;
+    min-height: 40px;
+    padding: 0.45rem 0.75rem;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--color-line-strong);
+    background: var(--color-surface);
+    color: var(--color-ink);
+  }
+  .input:hover {
+    border-color: var(--color-sage);
+  }
+  .input[aria-invalid='true'] {
+    border-color: var(--color-ember);
+  }
+  textarea.input {
+    min-height: 90px;
+  }
+  .panel {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-panel);
+  }
+  .range {
+    appearance: none;
+    width: 100%;
+    height: 22px;
+    background: transparent;
+  }
+  .range::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 4px;
+    background: linear-gradient(
+      to right,
+      var(--color-forest) var(--fill, 0%),
+      var(--color-line-strong) var(--fill, 0%)
+    );
+  }
+  .range::-webkit-slider-thumb {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    margin-top: -7px;
+    border-radius: 50%;
+    background: var(--color-forest);
+    border: 3px solid var(--color-surface);
+    box-shadow: 0 0 0 1px var(--color-forest);
+  }
+  .range::-moz-range-track {
+    height: 4px;
+    border-radius: 4px;
+    background: var(--color-line-strong);
+  }
+  .range::-moz-range-progress {
+    height: 4px;
+    border-radius: 4px;
+    background: var(--color-forest);
+  }
+  .range::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--color-forest);
+    border: 3px solid var(--color-surface);
+  }
+  .skeleton {
+    border-radius: 8px;
+    background: linear-gradient(100deg, var(--color-line) 40%, var(--color-cream) 50%, var(--color-line) 60%) 0 0 / 250%
+      100%;
+    animation: var(--animate-sweep);
+  }
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+  .table th {
+    text-align: left;
+    font-weight: 600;
+    color: var(--color-moss);
+    font-size: 0.87rem;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--color-line-strong);
+    vertical-align: bottom;
+  }
+  .table td {
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid var(--color-line);
+    vertical-align: top;
+  }
+  .table tr:last-child td {
+    border-bottom: 0;
+  }
+  .table .num {
+    text-align: right;
+  }
+  .prose-z {
+    line-height: 1.6;
+    max-width: 72ch;
+  }
+  .prose-z > * + * {
+    margin-top: 0.75rem;
+  }
+  .prose-z h1 {
+    font-size: 1.6rem;
+  }
+  .prose-z h2 {
+    margin-top: 1.5rem;
+  }
+  .prose-z h3 {
+    margin-top: 1rem;
+  }
+  .prose-z ul {
+    list-style: disc;
+    padding-left: 1.2rem;
+  }
+  .prose-z ol {
+    list-style: decimal;
+    padding-left: 1.2rem;
+  }
+  .prose-z li + li {
+    margin-top: 0.25rem;
+  }
+  .prose-z table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.93rem;
+    display: block;
+    overflow-x: auto;
+    font-variant-numeric: tabular-nums;
+  }
+  .prose-z th,
+  .prose-z td {
+    text-align: left;
+    padding: 0.4rem 0.7rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .prose-z a {
+    color: var(--color-violet);
+    text-decoration: underline;
+  }
+  .prose-z code {
+    font-size: 0.9em;
+    background: var(--color-sage-tint);
+    padding: 0 0.3em;
+    border-radius: 4px;
+  }
+  .prose-z hr {
+    border-color: var(--color-line);
+  }
+}
+.leaflet-container {
+  font-family: var(--font-sans) !important;
+  background: var(--color-sage-tint) !important;
+}
+.leaflet-tile-pane {
+  filter: saturate(0.55) sepia(0.12) brightness(1.03);
+}
+.leaflet-bar a {
+  color: var(--color-forest) !important;
+}
+.leaflet-image-layer {
+  image-rendering: pixelated;
+}
+dialog::backdrop {
+  background: rgb(27 51 42 / 0.5);
+}
+dialog[open] {
+  animation: rise 0.18s ease-out;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

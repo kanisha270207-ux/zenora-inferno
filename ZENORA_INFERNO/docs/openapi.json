@@ -1,0 +1,3660 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "ZENORA INFERNO API",
+  "description": "Wildfire research and decision-support simulation. Educational use only; not an operational fire forecasting service. Sign in through the web app first: requests use its session cookie. Changes also need the header `X-Zenora-Client: web`.",
+  "version": "1.0.0"
+ },
+ "paths": {
+  "/api/v1/auth/config": {
+   "get": {
+    "tags": [
+     "Sign-in and profile"
+    ],
+    "summary": "Config",
+    "description": "Public Firebase web configuration. Contains no secrets.",
+    "operationId": "config_api_v1_auth_config_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/auth/session": {
+   "post": {
+    "tags": [
+     "Sign-in and profile"
+    ],
+    "summary": "Create Session",
+    "description": "Exchange a Firebase ID token for a server session cookie.",
+    "operationId": "create_session_api_v1_auth_session_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SessionIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "Sign-in and profile"
+    ],
+    "summary": "Sign Out",
+    "operationId": "sign_out_api_v1_auth_session_delete",
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     }
+    }
+   }
+  },
+  "/api/v1/auth/register": {
+   "post": {
+    "tags": [
+     "Sign-in and profile"
+    ],
+    "summary": "Register",
+    "description": "Built-in accounts: create one and sign in.",
+    "operationId": "register_api_v1_auth_register_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RegisterIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/auth/login": {
+   "post": {
+    "tags": [
+     "Sign-in and profile"
+    ],
+    "summary": "Login",
+    "operationId": "login_api_v1_auth_login_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LoginIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/auth/password": {
+   "post": {
+    "tags": [
+     "Sign-in and profile"
+    ],
+    "summary": "Change Password",
+    "operationId": "change_password_api_v1_auth_password_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PasswordIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/auth/me": {
+   "get": {
+    "tags": [
+     "Sign-in and profile"
+    ],
+    "summary": "Me",
+    "operationId": "me_api_v1_auth_me_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   },
+   "patch": {
+    "tags": [
+     "Sign-in and profile"
+    ],
+    "summary": "Edit",
+    "operationId": "edit_api_v1_auth_me_patch",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ProfileIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/auth/role": {
+   "put": {
+    "tags": [
+     "Sign-in and profile"
+    ],
+    "summary": "Choose Role",
+    "operationId": "choose_role_api_v1_auth_role_put",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RoleIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/auth/sessions": {
+   "get": {
+    "tags": [
+     "Sign-in and profile"
+    ],
+    "summary": "Sessions",
+    "operationId": "sessions_api_v1_auth_sessions_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/auth/sessions/revoke-others": {
+   "post": {
+    "tags": [
+     "Sign-in and profile"
+    ],
+    "summary": "Revoke Others",
+    "operationId": "revoke_others_api_v1_auth_sessions_revoke_others_post",
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     }
+    }
+   }
+  },
+  "/api/v1/auth/invitations/{invite_id}/accept": {
+   "post": {
+    "tags": [
+     "Sign-in and profile"
+    ],
+    "summary": "Accept",
+    "operationId": "accept_api_v1_auth_invitations__invite_id__accept_post",
+    "parameters": [
+     {
+      "name": "invite_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Invite Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/auth/invitations/{invite_id}": {
+   "delete": {
+    "tags": [
+     "Sign-in and profile"
+    ],
+    "summary": "Decline",
+    "operationId": "decline_api_v1_auth_invitations__invite_id__delete",
+    "parameters": [
+     {
+      "name": "invite_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Invite Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/team": {
+   "get": {
+    "tags": [
+     "Team and administration"
+    ],
+    "summary": "Team",
+    "operationId": "team_api_v1_team_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/team/invitations": {
+   "post": {
+    "tags": [
+     "Team and administration"
+    ],
+    "summary": "Invite",
+    "operationId": "invite_api_v1_team_invitations_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/InviteIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/team/invitations/{invite_id}": {
+   "delete": {
+    "tags": [
+     "Team and administration"
+    ],
+    "summary": "Withdraw",
+    "operationId": "withdraw_api_v1_team_invitations__invite_id__delete",
+    "parameters": [
+     {
+      "name": "invite_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Invite Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/team/members/{member_id}": {
+   "delete": {
+    "tags": [
+     "Team and administration"
+    ],
+    "summary": "Remove",
+    "operationId": "remove_api_v1_team_members__member_id__delete",
+    "parameters": [
+     {
+      "name": "member_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Member Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/admin/users": {
+   "get": {
+    "tags": [
+     "Team and administration"
+    ],
+    "summary": "Users",
+    "operationId": "users_api_v1_admin_users_get",
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "",
+       "title": "Q"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/admin/users/{user_id}": {
+   "patch": {
+    "tags": [
+     "Team and administration"
+    ],
+    "summary": "Change User",
+    "operationId": "change_user_api_v1_admin_users__user_id__patch",
+    "parameters": [
+     {
+      "name": "user_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "User Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AdminUserIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/admin/activity": {
+   "get": {
+    "tags": [
+     "Team and administration"
+    ],
+    "summary": "Activity",
+    "operationId": "activity_api_v1_admin_activity_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/sources": {
+   "get": {
+    "tags": [
+     "Data and pipeline"
+    ],
+    "summary": "List Sources",
+    "operationId": "list_sources_api_v1_sources_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/datasets": {
+   "get": {
+    "tags": [
+     "Data and pipeline"
+    ],
+    "summary": "List Datasets",
+    "operationId": "list_datasets_api_v1_datasets_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "Data and pipeline"
+    ],
+    "summary": "Upload",
+    "operationId": "upload_api_v1_datasets_post",
+    "requestBody": {
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "$ref": "#/components/schemas/Body_upload_api_v1_datasets_post"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/datasets/{id_}": {
+   "get": {
+    "tags": [
+     "Data and pipeline"
+    ],
+    "summary": "Get Dataset",
+    "operationId": "get_dataset_api_v1_datasets__id___get",
+    "parameters": [
+     {
+      "name": "id_",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Id "
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "Data and pipeline"
+    ],
+    "summary": "Remove",
+    "operationId": "remove_api_v1_datasets__id___delete",
+    "parameters": [
+     {
+      "name": "id_",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Id "
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/datasets/{id_}/process": {
+   "post": {
+    "tags": [
+     "Data and pipeline"
+    ],
+    "summary": "Reprocess",
+    "operationId": "reprocess_api_v1_datasets__id___process_post",
+    "parameters": [
+     {
+      "name": "id_",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Id "
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/datasets/{id_}/download": {
+   "get": {
+    "tags": [
+     "Data and pipeline"
+    ],
+    "summary": "Download",
+    "operationId": "download_api_v1_datasets__id___download_get",
+    "parameters": [
+     {
+      "name": "id_",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Id "
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/datasets/acquire/firms": {
+   "post": {
+    "tags": [
+     "Data and pipeline"
+    ],
+    "summary": "Acquire Firms",
+    "operationId": "acquire_firms_api_v1_datasets_acquire_firms_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/FirmsIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/datasets/acquire/weather": {
+   "post": {
+    "tags": [
+     "Data and pipeline"
+    ],
+    "summary": "Acquire Weather",
+    "description": "Builds a labelled training table: recorded fires plus pseudo-absences, each joined to ERA5 weather for its day.",
+    "operationId": "acquire_weather_api_v1_datasets_acquire_weather_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/WeatherJoinIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/fires": {
+   "get": {
+    "tags": [
+     "Data and pipeline"
+    ],
+    "summary": "Fires",
+    "operationId": "fires_api_v1_fires_get",
+    "parameters": [
+     {
+      "name": "dataset_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Dataset Id"
+      }
+     },
+     {
+      "name": "year_from",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "integer",
+         "maximum": 2200,
+         "minimum": 1900
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Year From"
+      }
+     },
+     {
+      "name": "year_to",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "integer",
+         "maximum": 2200,
+         "minimum": 1900
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Year To"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 10000,
+       "minimum": 1,
+       "default": 5000,
+       "title": "Limit"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/pipeline/runs": {
+   "get": {
+    "tags": [
+     "Data and pipeline"
+    ],
+    "summary": "Runs",
+    "operationId": "runs_api_v1_pipeline_runs_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/pipeline/run": {
+   "post": {
+    "tags": [
+     "Data and pipeline"
+    ],
+    "summary": "Full Run",
+    "description": "Raw file to optimised simulation in one tracked run.",
+    "operationId": "full_run_api_v1_pipeline_run_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PipelineIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/landscapes": {
+   "get": {
+    "tags": [
+     "Landscapes"
+    ],
+    "summary": "Landscapes",
+    "operationId": "landscapes_api_v1_landscapes_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "Landscapes"
+    ],
+    "summary": "New Landscape",
+    "operationId": "new_landscape_api_v1_landscapes_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LandscapeIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/landscapes/{id_}": {
+   "get": {
+    "tags": [
+     "Landscapes"
+    ],
+    "summary": "Landscape",
+    "operationId": "landscape_api_v1_landscapes__id___get",
+    "parameters": [
+     {
+      "name": "id_",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Id "
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "Landscapes"
+    ],
+    "summary": "Delete Landscape",
+    "operationId": "delete_landscape_api_v1_landscapes__id___delete",
+    "parameters": [
+     {
+      "name": "id_",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Id "
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/models": {
+   "get": {
+    "tags": [
+     "Models and predictions"
+    ],
+    "summary": "Models",
+    "operationId": "models_api_v1_models_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "Models and predictions"
+    ],
+    "summary": "Train",
+    "operationId": "train_api_v1_models_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TrainIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/predictions": {
+   "get": {
+    "tags": [
+     "Models and predictions"
+    ],
+    "summary": "Predictions",
+    "operationId": "predictions_api_v1_predictions_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "Models and predictions"
+    ],
+    "summary": "Predict",
+    "operationId": "predict_api_v1_predictions_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PredictIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/predictions/{id_}": {
+   "get": {
+    "tags": [
+     "Models and predictions"
+    ],
+    "summary": "Prediction",
+    "operationId": "prediction_api_v1_predictions__id___get",
+    "parameters": [
+     {
+      "name": "id_",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Id "
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/simulations": {
+   "get": {
+    "tags": [
+     "INFERNO ENGINE"
+    ],
+    "summary": "Simulations",
+    "operationId": "simulations_api_v1_simulations_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "INFERNO ENGINE"
+    ],
+    "summary": "Simulate",
+    "operationId": "simulate_api_v1_simulations_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SimulationIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/simulations/{id_}": {
+   "get": {
+    "tags": [
+     "INFERNO ENGINE"
+    ],
+    "summary": "Simulation",
+    "operationId": "simulation_api_v1_simulations__id___get",
+    "parameters": [
+     {
+      "name": "id_",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Id "
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "INFERNO ENGINE"
+    ],
+    "summary": "Delete Simulation",
+    "operationId": "delete_simulation_api_v1_simulations__id___delete",
+    "parameters": [
+     {
+      "name": "id_",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Id "
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/simulations/{id_}/verify": {
+   "post": {
+    "tags": [
+     "INFERNO ENGINE"
+    ],
+    "summary": "Verify",
+    "description": "Runs the stored configuration again and checks that every cell matches.",
+    "operationId": "verify_api_v1_simulations__id___verify_post",
+    "parameters": [
+     {
+      "name": "id_",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Id "
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/simulations/{id_}/brief": {
+   "get": {
+    "tags": [
+     "ZENORA INTELLIGENCE"
+    ],
+    "summary": "Brief",
+    "operationId": "brief_api_v1_simulations__id___brief_get",
+    "parameters": [
+     {
+      "name": "id_",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Id "
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/resources": {
+   "get": {
+    "tags": [
+     "ZENORA OPTIMISE"
+    ],
+    "summary": "Resources",
+    "operationId": "resources_api_v1_resources_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "ZENORA OPTIMISE"
+    ],
+    "summary": "Add Resource",
+    "operationId": "add_resource_api_v1_resources_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ResourceIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/resources/{id_}": {
+   "patch": {
+    "tags": [
+     "ZENORA OPTIMISE"
+    ],
+    "summary": "Edit Resource",
+    "operationId": "edit_resource_api_v1_resources__id___patch",
+    "parameters": [
+     {
+      "name": "id_",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Id "
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ResourceIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "ZENORA OPTIMISE"
+    ],
+    "summary": "Delete Resource",
+    "operationId": "delete_resource_api_v1_resources__id___delete",
+    "parameters": [
+     {
+      "name": "id_",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Id "
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/experiments": {
+   "get": {
+    "tags": [
+     "INFERNO LAB"
+    ],
+    "summary": "Experiments",
+    "operationId": "experiments_api_v1_experiments_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "INFERNO LAB"
+    ],
+    "summary": "Run Experiment",
+    "operationId": "run_experiment_api_v1_experiments_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ExperimentIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/experiments/{id_}": {
+   "get": {
+    "tags": [
+     "INFERNO LAB"
+    ],
+    "summary": "Experiment",
+    "operationId": "experiment_api_v1_experiments__id___get",
+    "parameters": [
+     {
+      "name": "id_",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Id "
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "INFERNO LAB"
+    ],
+    "summary": "Delete Experiment",
+    "operationId": "delete_experiment_api_v1_experiments__id___delete",
+    "parameters": [
+     {
+      "name": "id_",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Id "
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/experiments/{id_}/sharing": {
+   "put": {
+    "tags": [
+     "INFERNO LAB"
+    ],
+    "summary": "Share",
+    "operationId": "share_api_v1_experiments__id___sharing_put",
+    "parameters": [
+     {
+      "name": "id_",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Id "
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ShareIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/dashboard": {
+   "get": {
+    "tags": [
+     "Dashboard"
+    ],
+    "summary": "Overview",
+    "description": "Every figure is counted or read from stored records at request time.",
+    "operationId": "overview_api_v1_dashboard_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/login-scene": {
+   "get": {
+    "tags": [
+     "Dashboard"
+    ],
+    "summary": "Login Scene",
+    "description": "Public. Ignition times of one stored system run, drawn behind the sign-in form. No user data.",
+    "operationId": "login_scene_api_v1_login_scene_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/reports": {
+   "get": {
+    "tags": [
+     "Reports and exports"
+    ],
+    "summary": "List Reports",
+    "operationId": "list_reports_api_v1_reports_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "Reports and exports"
+    ],
+    "summary": "Make Report",
+    "operationId": "make_report_api_v1_reports_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ReportIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/reports/{id_}": {
+   "get": {
+    "tags": [
+     "Reports and exports"
+    ],
+    "summary": "Get Report",
+    "operationId": "get_report_api_v1_reports__id___get",
+    "parameters": [
+     {
+      "name": "id_",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Id "
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "Reports and exports"
+    ],
+    "summary": "Delete Report",
+    "operationId": "delete_report_api_v1_reports__id___delete",
+    "parameters": [
+     {
+      "name": "id_",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Id "
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/exports/experiments/{id_}.csv": {
+   "get": {
+    "tags": [
+     "Reports and exports"
+    ],
+    "summary": "Export Experiment",
+    "operationId": "export_experiment_api_v1_exports_experiments__id___csv_get",
+    "parameters": [
+     {
+      "name": "id_",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Id "
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/exports/simulations/{id_}.csv": {
+   "get": {
+    "tags": [
+     "Reports and exports"
+    ],
+    "summary": "Export Simulation",
+    "operationId": "export_simulation_api_v1_exports_simulations__id___csv_get",
+    "parameters": [
+     {
+      "name": "id_",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Id "
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/copilot/status": {
+   "get": {
+    "tags": [
+     "ZENORA AI COPILOT"
+    ],
+    "summary": "Status",
+    "operationId": "status_api_v1_copilot_status_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/copilot/conversations": {
+   "get": {
+    "tags": [
+     "ZENORA AI COPILOT"
+    ],
+    "summary": "Conversations",
+    "operationId": "conversations_api_v1_copilot_conversations_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/copilot/conversations/{id_}": {
+   "get": {
+    "tags": [
+     "ZENORA AI COPILOT"
+    ],
+    "summary": "Conversation",
+    "operationId": "conversation_api_v1_copilot_conversations__id___get",
+    "parameters": [
+     {
+      "name": "id_",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Id "
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "ZENORA AI COPILOT"
+    ],
+    "summary": "Delete Conversation",
+    "operationId": "delete_conversation_api_v1_copilot_conversations__id___delete",
+    "parameters": [
+     {
+      "name": "id_",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Id "
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/copilot/ask": {
+   "post": {
+    "tags": [
+     "ZENORA AI COPILOT"
+    ],
+    "summary": "Ask",
+    "operationId": "ask_api_v1_copilot_ask_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AskIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/blazewatch": {
+   "get": {
+    "tags": [
+     "BLAZEWATCH"
+    ],
+    "summary": "Overview",
+    "operationId": "overview_api_v1_blazewatch_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/blazewatch/files/{name}": {
+   "get": {
+    "tags": [
+     "BLAZEWATCH"
+    ],
+    "summary": "Download",
+    "operationId": "download_api_v1_blazewatch_files__name__get",
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Name"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/blazewatch/inputs/{name}": {
+   "get": {
+    "tags": [
+     "BLAZEWATCH"
+    ],
+    "summary": "Original",
+    "operationId": "original_api_v1_blazewatch_inputs__name__get",
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Name"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/blazewatch/{scenario}/{cutoff}": {
+   "get": {
+    "tags": [
+     "BLAZEWATCH"
+    ],
+    "summary": "Checkpoint",
+    "operationId": "checkpoint_api_v1_blazewatch__scenario___cutoff__get",
+    "parameters": [
+     {
+      "name": "scenario",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Scenario"
+      }
+     },
+     {
+      "name": "cutoff",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Cutoff"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/health": {
+   "get": {
+    "tags": [
+     "Health"
+    ],
+    "summary": "Health",
+    "operationId": "health_api_health_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "AdminUserIn": {
+    "properties": {
+     "account_type": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "individual",
+         "student",
+         "researcher",
+         "organisation",
+         "administrator"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Account Type"
+     },
+     "disabled": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Disabled"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "AdminUserIn"
+   },
+   "AskIn": {
+    "properties": {
+     "question": {
+      "type": "string",
+      "maxLength": 2000,
+      "minLength": 2,
+      "title": "Question"
+     },
+     "conversation_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Conversation Id"
+     },
+     "simulation_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Simulation Id"
+     },
+     "experiment_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Experiment Id"
+     },
+     "prediction_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Prediction Id"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "question"
+    ],
+    "title": "AskIn"
+   },
+   "Body_upload_api_v1_datasets_post": {
+    "properties": {
+     "file": {
+      "type": "string",
+      "format": "binary",
+      "contentMediaType": "application/octet-stream",
+      "title": "File"
+     },
+     "name": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Name"
+     },
+     "provider": {
+      "type": "string",
+      "maxLength": 200,
+      "title": "Provider",
+      "default": ""
+     },
+     "source_url": {
+      "type": "string",
+      "maxLength": 500,
+      "title": "Source Url",
+      "default": ""
+     },
+     "licence": {
+      "type": "string",
+      "maxLength": 1000,
+      "title": "Licence",
+      "default": "Not stated"
+     },
+     "provenance": {
+      "type": "string",
+      "pattern": "^(observed|processed|synthetic)$",
+      "title": "Provenance",
+      "default": "observed"
+     }
+    },
+    "type": "object",
+    "required": [
+     "file",
+     "name"
+    ],
+    "title": "Body_upload_api_v1_datasets_post"
+   },
+   "ExperimentIn": {
+    "properties": {
+     "landscape_id": {
+      "type": "string",
+      "title": "Landscape Id"
+     },
+     "name": {
+      "type": "string",
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Name"
+     },
+     "notes": {
+      "type": "string",
+      "maxLength": 4000,
+      "title": "Notes",
+      "default": ""
+     },
+     "ignitions": {
+      "items": {
+       "prefixItems": [
+        {
+         "type": "integer",
+         "maximum": 63.0,
+         "minimum": 0.0
+        },
+        {
+         "type": "integer",
+         "maximum": 63.0,
+         "minimum": 0.0
+        }
+       ],
+       "type": "array",
+       "maxItems": 2,
+       "minItems": 2
+      },
+      "type": "array",
+      "maxItems": 10,
+      "minItems": 1,
+      "title": "Ignitions"
+     },
+     "first_seed": {
+      "type": "integer",
+      "maximum": 1073741824.0,
+      "minimum": 0.0,
+      "title": "First Seed",
+      "default": 1
+     },
+     "runs": {
+      "type": "integer",
+      "maximum": 50.0,
+      "minimum": 5.0,
+      "title": "Runs",
+      "default": 20
+     },
+     "max_steps": {
+      "type": "integer",
+      "maximum": 144.0,
+      "minimum": 6.0,
+      "title": "Max Steps",
+      "default": 72
+     },
+     "base_probability": {
+      "type": "number",
+      "maximum": 1.0,
+      "exclusiveMinimum": 0.0,
+      "title": "Base Probability",
+      "default": 0.3
+     },
+     "scenarios": {
+      "items": {
+       "$ref": "#/components/schemas/ScenarioIn"
+      },
+      "type": "array",
+      "maxItems": 5,
+      "minItems": 2,
+      "title": "Scenarios"
+     },
+     "prediction_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Prediction Id"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "landscape_id",
+     "name",
+     "ignitions",
+     "scenarios"
+    ],
+    "title": "ExperimentIn"
+   },
+   "FirmsIn": {
+    "properties": {
+     "south": {
+      "type": "number",
+      "maximum": 80.0,
+      "minimum": -80.0,
+      "title": "South"
+     },
+     "west": {
+      "type": "number",
+      "maximum": 180.0,
+      "minimum": -180.0,
+      "title": "West"
+     },
+     "north": {
+      "type": "number",
+      "maximum": 80.0,
+      "minimum": -80.0,
+      "title": "North"
+     },
+     "east": {
+      "type": "number",
+      "maximum": 180.0,
+      "minimum": -180.0,
+      "title": "East"
+     },
+     "product": {
+      "type": "string",
+      "enum": [
+       "VIIRS_SNPP_SP",
+       "VIIRS_SNPP_NRT",
+       "VIIRS_NOAA20_NRT",
+       "MODIS_SP",
+       "MODIS_NRT"
+      ],
+      "title": "Product",
+      "default": "VIIRS_SNPP_NRT"
+     },
+     "start": {
+      "type": "string",
+      "format": "date",
+      "title": "Start"
+     },
+     "days": {
+      "type": "integer",
+      "maximum": 5.0,
+      "minimum": 1.0,
+      "title": "Days",
+      "default": 5
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "south",
+     "west",
+     "north",
+     "east",
+     "start"
+    ],
+    "title": "FirmsIn"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "InviteIn": {
+    "properties": {
+     "email": {
+      "type": "string",
+      "maxLength": 320,
+      "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+      "title": "Email"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "email"
+    ],
+    "title": "InviteIn"
+   },
+   "LandscapeIn": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Name"
+     },
+     "latitude": {
+      "type": "number",
+      "maximum": 80.0,
+      "minimum": -80.0,
+      "title": "Latitude"
+     },
+     "longitude": {
+      "type": "number",
+      "maximum": 180.0,
+      "minimum": -180.0,
+      "title": "Longitude"
+     },
+     "source": {
+      "type": "string",
+      "enum": [
+       "synthetic",
+       "open_data",
+       "raster"
+      ],
+      "title": "Source",
+      "default": "synthetic"
+     },
+     "seed": {
+      "type": "integer",
+      "maximum": 2147483647.0,
+      "minimum": 0.0,
+      "title": "Seed",
+      "default": 42
+     },
+     "dataset_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Dataset Id"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "name",
+     "latitude",
+     "longitude"
+    ],
+    "title": "LandscapeIn"
+   },
+   "LoginIn": {
+    "properties": {
+     "email": {
+      "type": "string",
+      "maxLength": 320,
+      "minLength": 1,
+      "title": "Email"
+     },
+     "full_name": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 160,
+        "minLength": 1
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Full Name"
+     },
+     "role": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "administrator",
+         "researcher",
+         "student"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Role"
+     },
+     "password": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Password"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "email",
+     "password"
+    ],
+    "title": "LoginIn"
+   },
+   "PasswordIn": {
+    "properties": {
+     "current_password": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Current Password"
+     },
+     "new_password": {
+      "type": "string",
+      "maxLength": 200,
+      "title": "New Password"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "current_password",
+     "new_password"
+    ],
+    "title": "PasswordIn"
+   },
+   "PipelineIn": {
+    "properties": {
+     "dataset_id": {
+      "type": "string",
+      "title": "Dataset Id"
+     },
+     "landscape_id": {
+      "type": "string",
+      "title": "Landscape Id"
+     },
+     "seed": {
+      "type": "integer",
+      "maximum": 2147483647.0,
+      "minimum": 0.0,
+      "title": "Seed",
+      "default": 42
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "dataset_id",
+     "landscape_id"
+    ],
+    "title": "PipelineIn"
+   },
+   "PredictIn": {
+    "properties": {
+     "model_id": {
+      "type": "string",
+      "title": "Model Id"
+     },
+     "scope": {
+      "type": "string",
+      "enum": [
+       "landscape",
+       "region"
+      ],
+      "title": "Scope"
+     },
+     "landscape_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Landscape Id"
+     },
+     "dataset_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Dataset Id"
+     },
+     "on_date": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "On Date"
+     },
+     "weather": {
+      "$ref": "#/components/schemas/WeatherIn",
+      "default": {
+       "temperature": 32.0,
+       "relative_humidity": 25.0,
+       "wind_speed": 18.0,
+       "wind_direction": 315.0,
+       "rainfall": 0.0
+      }
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "model_id",
+     "scope"
+    ],
+    "title": "PredictIn"
+   },
+   "ProfileIn": {
+    "properties": {
+     "photo": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 600000
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Photo"
+     },
+     "job_title": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 120
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Job Title"
+     },
+     "institution": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 160
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Institution"
+     },
+     "location": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 120
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Location"
+     },
+     "bio": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 500
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Bio"
+     },
+     "full_name": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 160,
+        "minLength": 1
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Full Name"
+     },
+     "account_type": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "individual",
+         "student",
+         "researcher",
+         "organisation"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Account Type"
+     },
+     "organisation_name": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 160,
+        "minLength": 1
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Organisation Name"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "ProfileIn"
+   },
+   "RegisterIn": {
+    "properties": {
+     "full_name": {
+      "type": "string",
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Full Name"
+     },
+     "email": {
+      "type": "string",
+      "maxLength": 320,
+      "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+      "title": "Email"
+     },
+     "password": {
+      "type": "string",
+      "maxLength": 200,
+      "title": "Password"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "full_name",
+     "email",
+     "password"
+    ],
+    "title": "RegisterIn"
+   },
+   "ReportIn": {
+    "properties": {
+     "subject": {
+      "type": "string",
+      "enum": [
+       "simulation",
+       "experiment",
+       "model"
+      ],
+      "title": "Subject"
+     },
+     "subject_id": {
+      "type": "string",
+      "title": "Subject Id"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "subject",
+     "subject_id"
+    ],
+    "title": "ReportIn"
+   },
+   "ResourceIn": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "maxLength": 80,
+      "minLength": 1,
+      "title": "Name"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "crew",
+       "engine",
+       "dozer",
+       "aircraft"
+      ],
+      "title": "Kind"
+     },
+     "row": {
+      "type": "integer",
+      "maximum": 63.0,
+      "minimum": 0.0,
+      "title": "Row"
+     },
+     "col": {
+      "type": "integer",
+      "maximum": 63.0,
+      "minimum": 0.0,
+      "title": "Col"
+     },
+     "capacity": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 20.0,
+        "minimum": 1.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Capacity"
+     },
+     "speed": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 60.0,
+        "exclusiveMinimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Speed"
+     },
+     "available": {
+      "type": "boolean",
+      "title": "Available",
+      "default": true
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "name",
+     "kind",
+     "row",
+     "col"
+    ],
+    "title": "ResourceIn"
+   },
+   "RoleIn": {
+    "properties": {
+     "role": {
+      "type": "string",
+      "enum": [
+       "administrator",
+       "researcher",
+       "student"
+      ],
+      "title": "Role"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "role"
+    ],
+    "title": "RoleIn"
+   },
+   "ScenarioIn": {
+    "properties": {
+     "weather": {
+      "$ref": "#/components/schemas/WeatherIn",
+      "default": {
+       "temperature": 32.0,
+       "relative_humidity": 25.0,
+       "wind_speed": 18.0,
+       "wind_direction": 315.0,
+       "rainfall": 0.0
+      }
+     },
+     "strategy": {
+      "type": "string",
+      "enum": [
+       "none",
+       "baseline",
+       "risk_priority",
+       "constraint_aware"
+      ],
+      "title": "Strategy",
+      "default": "none"
+     },
+     "response_delay": {
+      "type": "integer",
+      "maximum": 72.0,
+      "minimum": 0.0,
+      "title": "Response Delay",
+      "description": "Steps before the first dispatch",
+      "default": 9
+     },
+     "resource_ids": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array",
+        "maxItems": 40
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Resource Ids",
+      "description": "Omit to use every available resource"
+     },
+     "name": {
+      "type": "string",
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Name"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "name"
+    ],
+    "title": "ScenarioIn"
+   },
+   "SessionIn": {
+    "properties": {
+     "id_token": {
+      "type": "string",
+      "maxLength": 8000,
+      "minLength": 20,
+      "title": "Id Token"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "id_token"
+    ],
+    "title": "SessionIn"
+   },
+   "ShareIn": {
+    "properties": {
+     "shared": {
+      "type": "boolean",
+      "title": "Shared"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "shared"
+    ],
+    "title": "ShareIn"
+   },
+   "SimulationIn": {
+    "properties": {
+     "weather": {
+      "$ref": "#/components/schemas/WeatherIn",
+      "default": {
+       "temperature": 32.0,
+       "relative_humidity": 25.0,
+       "wind_speed": 18.0,
+       "wind_direction": 315.0,
+       "rainfall": 0.0
+      }
+     },
+     "strategy": {
+      "type": "string",
+      "enum": [
+       "none",
+       "baseline",
+       "risk_priority",
+       "constraint_aware"
+      ],
+      "title": "Strategy",
+      "default": "none"
+     },
+     "response_delay": {
+      "type": "integer",
+      "maximum": 72.0,
+      "minimum": 0.0,
+      "title": "Response Delay",
+      "description": "Steps before the first dispatch",
+      "default": 9
+     },
+     "resource_ids": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array",
+        "maxItems": 40
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Resource Ids",
+      "description": "Omit to use every available resource"
+     },
+     "landscape_id": {
+      "type": "string",
+      "title": "Landscape Id"
+     },
+     "name": {
+      "type": "string",
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Name",
+      "default": "Simulation"
+     },
+     "ignitions": {
+      "items": {
+       "prefixItems": [
+        {
+         "type": "integer",
+         "maximum": 63.0,
+         "minimum": 0.0
+        },
+        {
+         "type": "integer",
+         "maximum": 63.0,
+         "minimum": 0.0
+        }
+       ],
+       "type": "array",
+       "maxItems": 2,
+       "minItems": 2
+      },
+      "type": "array",
+      "maxItems": 10,
+      "minItems": 1,
+      "title": "Ignitions"
+     },
+     "seed": {
+      "type": "integer",
+      "maximum": 2147483647.0,
+      "minimum": 0.0,
+      "title": "Seed",
+      "default": 42
+     },
+     "max_steps": {
+      "type": "integer",
+      "maximum": 144.0,
+      "minimum": 6.0,
+      "title": "Max Steps",
+      "default": 72
+     },
+     "base_probability": {
+      "type": "number",
+      "maximum": 1.0,
+      "exclusiveMinimum": 0.0,
+      "title": "Base Probability",
+      "default": 0.3
+     },
+     "prediction_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Prediction Id"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "landscape_id",
+     "ignitions"
+    ],
+    "title": "SimulationIn"
+   },
+   "TrainIn": {
+    "properties": {
+     "dataset_id": {
+      "type": "string",
+      "title": "Dataset Id"
+     },
+     "name": {
+      "type": "string",
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Name",
+      "default": "Ignition risk"
+     },
+     "n_estimators": {
+      "type": "integer",
+      "maximum": 400.0,
+      "minimum": 20.0,
+      "title": "N Estimators",
+      "default": 200
+     },
+     "max_depth": {
+      "type": "integer",
+      "maximum": 30.0,
+      "minimum": 2.0,
+      "title": "Max Depth",
+      "default": 12
+     },
+     "min_samples_leaf": {
+      "type": "integer",
+      "maximum": 500.0,
+      "minimum": 1.0,
+      "title": "Min Samples Leaf",
+      "default": 20
+     },
+     "seed": {
+      "type": "integer",
+      "maximum": 2147483647.0,
+      "minimum": 0.0,
+      "title": "Seed",
+      "default": 42
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "dataset_id"
+    ],
+    "title": "TrainIn"
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   },
+   "WeatherIn": {
+    "properties": {
+     "temperature": {
+      "type": "number",
+      "maximum": 55.0,
+      "minimum": -10.0,
+      "title": "Temperature",
+      "default": 32
+     },
+     "relative_humidity": {
+      "type": "number",
+      "maximum": 100.0,
+      "minimum": 1.0,
+      "title": "Relative Humidity",
+      "default": 25
+     },
+     "wind_speed": {
+      "type": "number",
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Wind Speed",
+      "default": 18
+     },
+     "wind_direction": {
+      "type": "number",
+      "maximum": 360.0,
+      "minimum": 0.0,
+      "title": "Wind Direction",
+      "default": 315
+     },
+     "rainfall": {
+      "type": "number",
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Rainfall",
+      "default": 0
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "WeatherIn"
+   },
+   "WeatherJoinIn": {
+    "properties": {
+     "dataset_id": {
+      "type": "string",
+      "title": "Dataset Id"
+     },
+     "fires": {
+      "type": "integer",
+      "maximum": 1000.0,
+      "minimum": 30.0,
+      "title": "Fires",
+      "default": 150
+     },
+     "seed": {
+      "type": "integer",
+      "maximum": 2147483647.0,
+      "minimum": 0.0,
+      "title": "Seed",
+      "default": 42
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "dataset_id"
+    ],
+    "title": "WeatherJoinIn"
+   }
+  }
+ }
+}

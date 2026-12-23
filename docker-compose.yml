@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: zenora
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: zenora_inferno
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U zenora -d zenora_inferno"], interval: 5s, retries: 20 }
+  app:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://zenora:${POSTGRES_PASSWORD}@db:5432/zenora_inferno
+    ports: ["127.0.0.1:8000:8000"]   # put an HTTPS proxy in front
+    volumes: ["data:/app/data", "models:/app/models"]
+    depends_on: { db: { condition: service_healthy } }
+volumes: { db: {}, data: {}, models: {} }

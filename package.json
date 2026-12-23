@@ -1,0 +1,9 @@
+{
+  "name": "zenora-inferno",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "python start.py",
+    "start": "python start.py"
+  }
+}
